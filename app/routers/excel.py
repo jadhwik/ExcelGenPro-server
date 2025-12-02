@@ -10,6 +10,9 @@ from app.models.user import User
 from app.utils.logger import log_api_request, log_api_response
 from app.database import get_db
 from app.tasks.excel_generation import generate_excel_background
+from app.mappers.generated_file_mapper import GeneratedFileMapper
+from datetime import datetime
+from uuid import uuid4
 
 router = APIRouter(prefix="/templates", tags=["Excel"])
 
@@ -59,12 +62,15 @@ async def generate_excel_endpoint(
             log_api_response("POST", f"/templates/{template_id}/generate", 202, user_id=str(current_user.id))
             
             return GeneratedFileResponse(
-                id="",
+                id=str(uuid4()),
                 template_id=template_id,
                 filename="processing",
-                status="processing",
-                created_at=None,
-                download_url=None
+                file_status="processing",
+                download_url=None,
+                created_on=datetime.utcnow(),
+                updated_on=datetime.utcnow(),
+                version=1,
+                status="active"
             )
         else:
             # Generate synchronously
@@ -76,18 +82,10 @@ async def generate_excel_endpoint(
                 request.include_summary_rows
             )
             
-            download_url = f"/api/v1/files/{generated_file.id}/download"
-            
             log_api_response("POST", f"/templates/{template_id}/generate", 200, user_id=str(current_user.id))
             
-            return GeneratedFileResponse(
-                id=str(generated_file.id),
-                template_id=str(generated_file.template_id),
-                filename=generated_file.filename,
-                status=generated_file.file_status,
-                created_at=generated_file.created_at,
-                download_url=download_url
-            )
+            mapper = GeneratedFileMapper()
+            return mapper.to_schema(generated_file)
     except ValueError as e:
         log_api_response("POST", f"/templates/{template_id}/generate", 404, user_id=str(current_user.id))
         raise HTTPException(

@@ -13,6 +13,7 @@ from app.routers.auth import get_current_user
 from app.models.user import User
 from app.utils.logger import log_api_request, log_api_response
 from app.database import get_db
+from app.mappers.template_mapper import TemplateMapper
 
 router = APIRouter(prefix="/templates", tags=["Templates"])
 
@@ -51,16 +52,8 @@ async def create_template_endpoint(
         
         log_api_response("POST", "/templates", 201, user_id=str(current_user.id))
         
-        return TemplateResponse(
-            id=str(template.id),
-            user_id=str(template.user_id),
-            name=template.name,
-            columns=template.columns,
-            formula_columns=template.formula_columns,
-            summary_rows=template.summary_rows,
-            created_at=template.created_at,
-            updated_at=template.updated_at
-        )
+        mapper = TemplateMapper()
+        return mapper.to_schema(template)
     except Exception as e:
         log_api_response("POST", "/templates", 500, user_id=str(current_user.id))
         raise HTTPException(
@@ -98,19 +91,8 @@ async def list_templates_endpoint(
     
     log_api_response("GET", "/templates", 200, user_id=str(current_user.id))
     
-    return [
-        TemplateResponse(
-            id=str(t.id),
-            user_id=str(t.user_id),
-            name=t.name,
-            columns=t.columns,
-            formula_columns=t.formula_columns,
-            summary_rows=t.summary_rows,
-            created_at=t.created_at,
-            updated_at=t.updated_at
-        )
-        for t in templates
-    ]
+    mapper = TemplateMapper()
+    return mapper.to_schema_list(templates)
 
 
 @router.get(
@@ -147,16 +129,8 @@ async def get_template_endpoint(
     
     log_api_response("GET", f"/templates/{template_id}", 200, user_id=str(current_user.id))
     
-    return TemplateResponse(
-        id=str(template.id),
-        user_id=str(template.user_id),
-        name=template.name,
-        columns=template.columns,
-        formula_columns=template.formula_columns,
-        summary_rows=template.summary_rows,
-        created_at=template.created_at,
-        updated_at=template.updated_at
-    )
+    mapper = TemplateMapper()
+    return mapper.to_schema(template)
 
 
 @router.put(
@@ -203,16 +177,8 @@ async def update_template_endpoint(
     
     log_api_response("PUT", f"/templates/{template_id}", 200, user_id=str(current_user.id))
     
-    return TemplateResponse(
-        id=str(template.id),
-        user_id=str(template.user_id),
-        name=template.name,
-        columns=template.columns,
-        formula_columns=template.formula_columns,
-        summary_rows=template.summary_rows,
-        created_at=template.created_at,
-        updated_at=template.updated_at
-    )
+    mapper = TemplateMapper()
+    return mapper.to_schema(template)
 
 
 @router.delete(

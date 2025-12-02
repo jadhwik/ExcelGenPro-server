@@ -9,6 +9,7 @@ from .template import (
 )
 from .data import DataUpload, DataRow, DataValidationResult
 from .excel import ExcelGenerateRequest, ExcelPreviewResponse, GeneratedFileResponse
+from .template_data import TemplateDataResponse
 
 __all__ = [
     "UserCreate",
@@ -27,5 +28,6 @@ __all__ = [
     "ExcelGenerateRequest",
     "ExcelPreviewResponse",
     "GeneratedFileResponse",
+    "TemplateDataResponse",
 ]
 

@@ -19,3 +19,4 @@ class GeneratedFileDAO(BaseDAO):
         uuid_id = UUID(template_id) if isinstance(template_id, str) else template_id
         filter_dict = {"template_id": uuid_id}
         return await self.find_all(filter_dict)
+

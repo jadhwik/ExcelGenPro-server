@@ -2,7 +2,7 @@ from typing import List, Dict, Any, Optional
 from uuid import UUID
 from datetime import datetime
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.common.dao.template_data_dao import TemplateDataDAO
+from app.dao.template_data_dao import TemplateDataDAO
 from app.common.models.abstract_base_model import Status
 from app.services.template_service import get_template
 from app.utils.validators import validate_data_row

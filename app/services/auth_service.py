@@ -1,6 +1,6 @@
 from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.common.dao.user_dao import UserDAO
+from app.dao.user_dao import UserDAO
 from app.models.user import User
 from app.utils.security import get_password_hash, verify_password
 from app.utils.logger import logger

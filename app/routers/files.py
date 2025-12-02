@@ -9,6 +9,7 @@ from app.routers.auth import get_current_user
 from app.models.user import User
 from app.utils.logger import log_api_request, log_api_response
 from app.database import get_db
+from app.mappers.generated_file_mapper import GeneratedFileMapper
 
 router = APIRouter(prefix="/files", tags=["Files"])
 
@@ -42,17 +43,8 @@ async def list_files_endpoint(
     
     log_api_response("GET", "/files", 200, user_id=str(current_user.id))
     
-    return [
-        GeneratedFileResponse(
-            id=str(f.id),
-            template_id=str(f.template_id),
-            filename=f.filename,
-            status=f.file_status,
-            created_at=f.created_at,
-            download_url=f"/api/v1/files/{f.id}/download" if f.file_status == "completed" else None
-        )
-        for f in files
-    ]
+    mapper = GeneratedFileMapper()
+    return mapper.to_schema_list(files)
 
 
 @router.get(

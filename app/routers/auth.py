@@ -6,6 +6,7 @@ from app.services.auth_service import register_user, authenticate_user
 from app.utils.security import create_access_token
 from app.utils.logger import log_api_request, log_api_response
 from app.database import get_db
+from app.mappers.user_mapper import UserMapper
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -38,11 +39,8 @@ async def register(user_data: UserCreate, session: AsyncSession = Depends(get_db
         user = await register_user(user_data.email, user_data.password, session)
         log_api_response("POST", "/auth/register", 201, user_id=str(user.id))
         
-        return UserResponse(
-            id=str(user.id),
-            email=user.email,
-            created_at=user.created_at
-        )
+        mapper = UserMapper()
+        return mapper.to_schema(user)
     except ValueError as e:
         log_api_response("POST", "/auth/register", 400)
         raise HTTPException(

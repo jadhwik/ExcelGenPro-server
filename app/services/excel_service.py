@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from openpyxl import Workbook
 from openpyxl.styles import Font, Alignment, PatternFill
 from openpyxl.utils import get_column_letter
-from app.common.dao.generated_file_dao import GeneratedFileDAO
+from app.dao.generated_file_dao import GeneratedFileDAO
 from app.services.template_service import get_template
 from app.services.data_service import get_template_data
 from app.services.formula_evaluator import FormulaEvaluator

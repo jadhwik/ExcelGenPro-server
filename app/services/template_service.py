@@ -1,7 +1,7 @@
 from typing import List, Optional
 from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.common.dao.template_dao import TemplateDAO
+from app.dao.template_dao import TemplateDAO
 from app.models.template import Template
 from app.utils.logger import logger
 

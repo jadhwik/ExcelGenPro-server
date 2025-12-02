@@ -52,3 +52,4 @@ class TemplateDataDAO(BaseDAO):
             
             self.session.add_all(entities)
             await self.session.flush()
+

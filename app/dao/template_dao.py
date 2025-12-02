@@ -14,3 +14,4 @@ class TemplateDAO(BaseDAO):
         uuid_id = UUID(user_id) if isinstance(user_id, str) else user_id
         filter_dict = {"user_id": uuid_id}
         return await self.find_all(filter_dict, skip=skip, limit=limit, sort=[("created_on", -1)])
+
